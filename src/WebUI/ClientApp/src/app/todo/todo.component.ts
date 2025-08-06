@@ -29,11 +29,14 @@ export class TodoComponent implements OnInit {
   listOptionsModalRef: BsModalRef;
   deleteListModalRef: BsModalRef;
   itemDetailsModalRef: BsModalRef;
+  selectedColor: string = '#ff0000';
   itemDetailsFormGroup = this.fb.group({
     id: [null],
     listId: [null],
     priority: [''],
-    note: ['']
+    note: [''],
+    backgroundColor: ['#ff0000']
+
   });
 
 
@@ -71,6 +74,7 @@ export class TodoComponent implements OnInit {
     this.newListModalRef.hide();
     this.newListEditor = {};
   }
+
 
   addList(): void {
     const list = {
@@ -179,6 +183,7 @@ export class TodoComponent implements OnInit {
 
         this.selectedItem.priority = item.priority;
         this.selectedItem.note = item.note;
+        this.selectedItem.backgroundColor = item.backgroundColor;
         this.itemDetailsModalRef.hide();
         this.itemDetailsFormGroup.reset();
       },
